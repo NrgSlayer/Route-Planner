@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Algorithm Visualizer</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-6">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Pathfinding Algorithm Visualizer</h1>
+            <p class="text-md text-gray-600 mt-2">Watch how A* and Dijkstra's algorithms explore a map to find the shortest path.</p>
+        </header>
+
+        <main class="bg-white p-6 rounded-lg shadow-lg">
+            <!-- Algorithm Visualizer UI -->
+            <div id="algo-visualizer-ui">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label for="start-node" class="block text-sm font-medium text-gray-700 mb-1">Start City</label>
+                        <select id="start-node" class="w-full p-3 border border-gray-300 rounded-md"></select>
+                    </div>
+                    <div>
+                        <label for="end-node" class="block text-sm font-medium text-gray-700 mb-1">End City</label>
+                        <select id="end-node" class="w-full p-3 border border-gray-300 rounded-md"></select>
+                    </div>
+                    <div>
+                        <label for="algorithm" class="block text-sm font-medium text-gray-700 mb-1">Algorithm</label>
+                        <select id="algorithm" class="w-full p-3 border border-gray-300 rounded-md">
+                            <option value="astar">A* Search</option>
+                            <option value="dijkstra">Dijkstra's Algorithm</option>
+                        </select>
+                    </div>
+                </div>
+                 <div class="flex justify-center mt-4">
+                    <button id="visualize-btn" class="w-full md:w-1/3 bg-green-600 text-white font-semibold py-3 px-6 rounded-md hover:bg-green-700 transition flex items-center justify-center" disabled>
+                        <span id="visualize-btn-text">Loading Road Data...</span>
+                        <div id="visualize-btn-loader" class="loader ml-3" style="display: inline-block;"></div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Map and Results Section -->
+            <div id="map-container" class="my-6">
+                <div id="map"></div>
+            </div>
+
+            <!-- Results display -->
+            <div id="results" class="text-center p-4 bg-gray-50 rounded-md min-h-[60px] flex items-center justify-center">
+                 <p class="text-gray-500">Select cities and an algorithm, then click "Visualize Path".</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- External Library JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
